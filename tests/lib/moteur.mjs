@@ -20,5 +20,7 @@ export function analyser(DSP, echantillons, sr, niveau, tempoImpose = 0) {
   const a = DSP.analyse(echantillons, sr, niveau, tempoImpose, null);
   const q = DSP.quantize(a.raw, a.bpm, a.t0);
   const k = DSP.key(q.notes);
-  return { notes: q.notes, bpm: a.bpm, tonalite: k, brut: a.raw.length, ms: Math.round(performance.now() - t) };
+  // hauteurBrute: the pitch the engine measured for that note before rounding (MIDI, with decimals)
+  const notes = q.notes.map(n => ({ ...n, hauteurBrute: a.raw[n.idx] ? a.raw[n.idx].midi : null }));
+  return { notes, bpm: a.bpm, tonalite: k, brut: a.raw.length, ms: Math.round(performance.now() - t) };
 }

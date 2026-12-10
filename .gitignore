@@ -4,3 +4,4 @@ tests/audio/*
 !tests/audio/LISEZ-MOI.md
 tests/.cache/
 tests/rapport/
+tests/guides/

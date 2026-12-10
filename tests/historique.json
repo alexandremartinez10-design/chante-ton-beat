@@ -1,0 +1,89 @@
+{
+  "note": "Résumé de chaque version mesurée du moteur. Aucune donnée vocale : seulement des scores.",
+  "versions": [
+    {
+      "date": "2026-12-10",
+      "libelle": "v0 : moteur en ligne au 10 décembre 2026 (1 voix réelle, référence à confirmer)",
+      "moteur": "41cc20537549",
+      "commit": "0a0e0ca",
+      "reels": {
+        "ids": [
+          "reel-01-au-clair-de-la-lune"
+        ],
+        "empreinte": "1e347f4b4d",
+        "parNiveau": {
+          "0": {
+            "score": 56.8,
+            "precision": 71.4,
+            "juste": 25,
+            "notes": 44,
+            "hauteur": 8,
+            "octave": 1,
+            "segmentation": 6,
+            "rythme": 76
+          },
+          "1": {
+            "score": 61.4,
+            "precision": 73,
+            "juste": 27,
+            "notes": 44,
+            "hauteur": 6,
+            "octave": 1,
+            "segmentation": 6,
+            "rythme": 91
+          },
+          "2": {
+            "score": 61.4,
+            "precision": 67.5,
+            "juste": 27,
+            "notes": 44,
+            "hauteur": 8,
+            "octave": 1,
+            "segmentation": 7,
+            "rythme": 72
+          }
+        }
+      },
+      "fictifs": {
+        "ids": [
+          "fictif-01-gamme",
+          "fictif-02-frere-jacques",
+          "fictif-03-notes-tenues"
+        ],
+        "empreinte": "18674fdd5a",
+        "parNiveau": {
+          "0": {
+            "score": 87.5,
+            "precision": 89.7,
+            "juste": 35,
+            "notes": 40,
+            "hauteur": 4,
+            "octave": 0,
+            "segmentation": 1,
+            "rythme": 100
+          },
+          "1": {
+            "score": 87.5,
+            "precision": 89.7,
+            "juste": 35,
+            "notes": 40,
+            "hauteur": 4,
+            "octave": 0,
+            "segmentation": 1,
+            "rythme": 100
+          },
+          "2": {
+            "score": 87.5,
+            "precision": 89.7,
+            "juste": 35,
+            "notes": 40,
+            "hauteur": 4,
+            "octave": 0,
+            "segmentation": 1,
+            "rythme": 100
+          }
+        }
+      }
+    }
+  ]
+}

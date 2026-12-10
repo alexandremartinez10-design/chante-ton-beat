@@ -4,127 +4,115 @@ Mesure objectivement la précision de la reconnaissance des mélodies chantées,
 (le bloc `<script id="dsp">` de `index.html`, lu tel quel, sans copie ni modification).
 Il sert à vérifier que chaque amélioration du moteur fait vraiment monter le score, et ne casse rien.
 
-Aucune dépendance à installer : Node.js 18 ou plus suffit. Rien n'est envoyé sur Internet.
+Aucune dépendance à installer : Node.js 18 ou plus suffit (ffmpeg en plus, seulement pour convertir des mémos vocaux).
+Rien n'est envoyé sur Internet.
 
 ## Commandes
 
 ```sh
-node tests/run.mjs                   # tout mesurer, aux 3 réglages de découpage
-node tests/run.mjs --reels           # seulement les vrais enregistrements
-node tests/run.mjs --fictifs         # seulement les exemples fictifs
-node tests/run.mjs --niveaux 1       # un seul réglage (0 Notes tenues, 1 Équilibré, 2 Détaillé)
-node tests/run.mjs --detail          # liste chaque erreur, note par note
-node --test tests/lib/comparer.test.mjs   # vérifie le calcul des scores lui-même
+node tests/run.mjs                        # tout mesurer, aux 3 réglages de découpage
+node tests/run.mjs --reels --detail       # vrais enregistrements, erreur par erreur
+node tests/run.mjs --fictifs              # exemples fictifs seulement
+node tests/run.mjs --niveaux 1            # un seul réglage (0 Notes tenues, 1 Équilibré, 2 Détaillé)
+node tests/run.mjs --version "v1 : justesse suivie"   # mesure ET ajoute la version à l'historique
+node --test tests/lib/comparer.test.mjs   # vérifie le calcul des scores lui-même (22 tests)
+
+node tests/outils/guide.mjs frere-jacques --voix aigue --tempo 100     # guide à écouter avant de chanter
+node tests/outils/nouvelle-fiche.mjs --id reel-10-frere-jacques ...    # créer la fiche d'un enregistrement
 ```
 
-Le rapport lisible est écrit dans `tests/rapport/rapport.md` (et `rapport.json` pour les outils).
-Après une amélioration du moteur : relancer `node tests/run.mjs` et comparer le score global réel.
+Rapports : `tests/rapport/rapport.md` (résultats), `tests/rapport/historique.md` (comparaison des versions du moteur),
+`tests/rapport/rapport.json` (pour les outils).
+
+**Après chaque amélioration du moteur** : `node tests/run.mjs --version "nom de la version"`, puis lire
+`tests/rapport/historique.md`. L'historique (`tests/historique.json`) ne contient que des scores et peut être envoyé sur GitHub.
 
 ## Organisation
 
 | Chemin | Rôle |
 | --- | --- |
-| `tests/run.mjs` | Programme principal : lance le moteur, compare, écrit le rapport |
-| `tests/melodies/*.json` | Une fiche par enregistrement : notes de référence et informations musicales |
-| `tests/audio/` | Les vrais enregistrements en WAV. **Jamais envoyés sur GitHub** (voir plus bas) |
-| `tests/lib/moteur.mjs` | Charge le moteur depuis `index.html` et l'appelle comme l'app |
-| `tests/lib/comparer.mjs` | Alignement des notes et calcul des erreurs |
-| `tests/lib/comparer.test.mjs` | Tests du calcul des scores |
-| `tests/lib/wav.mjs`, `notes.mjs` | Lecture WAV, noms de notes |
-| `tests/outils/voix-synthese.mjs` | Fabrique les voix **fictives** des exemples |
-| `tests/outils/convertir.sh` | Convertit un mémo vocal (m4a, mov, mp3) en WAV (avec ffmpeg) |
-| `tests/seuils.json` | Scores des exemples fictifs servant de garde-fou en intégration continue |
-| `.github/workflows/banc-essai.yml` | Lance le banc à chaque modification sur GitHub |
+| `tests/run.mjs` | Programme principal : lance le moteur, compare, écrit les rapports et l'historique |
+| `tests/references/*.json` | Catalogue des mélodies de référence (notes, rythme, phrases, comment elles ont été vérifiées) |
+| `tests/melodies/reels/*.json` | Une fiche par vrai enregistrement |
+| `tests/melodies/fictifs/*.json` | Une fiche par exemple fictif (voix de synthèse) |
+| `tests/audio/` | Les vrais enregistrements en WAV. **Jamais envoyés sur GitHub** |
+| `tests/collecte/plan.csv`, `tests/COLLECTE.md` | Plan et protocole des 20 enregistrements humains |
+| `tests/lib/` | Moteur, comparaison, lecture des fiches, WAV, noms de notes, tests du calcul |
+| `tests/outils/` | Guide audio, création de fiche, conversion de mémo, voix de synthèse |
+| `tests/seuils.json` | Garde-fou de l'intégration continue (scores des fictifs) |
+| `tests/historique.json` | Scores de chaque version mesurée du moteur |
 
-## Format d'une fiche (`tests/melodies/xxx.json`)
+## Séparation réel / fictif
+
+Elle est vérifiée à chaque lancement ; une fiche mal rangée arrête le banc.
+
+- `melodies/reels/` : `"fictif": false`, id commençant par `reel-`, audio dans `audio/`.
+- `melodies/fictifs/` : `"fictif": true`, id commençant par `fictif-`, un `avertissement`, audio généré dans `.cache/`.
+- Les rapports affichent les deux dans des parties distinctes, et les totaux ne sont jamais additionnés.
+- L'historique garde les deux séparément. L'intégration continue sur GitHub ne mesure que les fictifs
+  (les vrais enregistrements ne sont pas sur GitHub).
+
+## Fiche d'un vrai enregistrement
+
+Créée par `tests/outils/nouvelle-fiche.mjs`, ou à la main :
 
 ```json
 {
-  "id": "reel-02-frere-jacques-lea",
-  "titre": "Frère Jacques, 4 premières mesures",
+  "id": "reel-10-frere-jacques",
+  "titre": "Frère Jacques",
   "fictif": false,
-  "audio": "audio/reel-02-frere-jacques-lea.wav",
-  "chanteur": { "profil": "fille, 8 ans", "age": "enfant" },
-  "conditions": "chambre, iPhone à 20 cm, sans bruit",
-  "tempo_bpm": 100,
-  "mesure": "4/4",
-  "tonalite": { "tonique": "Fa", "mode": "majeur" },
-  "transposition_libre": true,
+  "audio": "audio/reel-10-frere-jacques.wav",
+  "reference": { "melodie": "frere-jacques", "phrases": "1-4" },
+  "voix": "medium",
+  "chanteur": { "profil": "femme adulte", "age": "adulte" },
+  "syllabe": "da",
+  "conditions": "salon, calme",
+  "guide": { "tempo": 100, "voix": "medium" },
+  "tempo_bpm": null,
   "reference_a_confirmer": false,
-  "notes": [["F4", 1], ["G4", 1], ["A4", 1], ["F4", 1], ["-", 1], ["A4", 1], ["Bb4", 1], ["C5", 2]],
-  "remarques": "chanté sur « da da da »"
+  "verification": "Réécouté : les notes chantées sont celles de la référence."
 }
 ```
 
-| Champ | Obligatoire | Contenu |
-| --- | --- | --- |
-| `id` | oui | Identifiant unique, idéalement le nom du fichier |
-| `titre` | oui | Nom de la mélodie et passage chanté |
-| `fictif` | oui | `true` pour une donnée de test inventée, `false` pour un vrai enregistrement |
-| `avertissement` | si fictif | Phrase qui rappelle que la donnée est fictive (reprise dans le rapport) |
-| `audio` | oui | Chemin du WAV, relatif au dossier `tests/` |
-| `notes` | oui | Liste `[note, durée en temps]`. Notes : `C4`, `F#3`, `Bb4` ou `Do4`, `Fa#3`, `Sib4` (Do4 = do du milieu). `"-"` = silence |
-| `tempo_bpm` | non | Tempo réel du chant si connu, sinon `null` |
-| `tonalite` | non | `{ "tonique": "La", "mode": "majeur" }` |
-| `transposition_libre` | non (vrai par défaut) | Le chanteur peut chanter dans une autre tonalité ou octave : la meilleure transposition globale est cherchée |
-| `reference_a_confirmer` | non | `true` tant que personne n'a vérifié que les notes de la fiche sont bien celles chantées |
-| `chanteur`, `conditions`, `mesure`, `remarques` | non | Informations pour interpréter les résultats |
-| `synthese` | fictif seulement | Réglages de la voix de synthèse (vibrato, dérive, bruit…) |
-
-Important : la fiche doit décrire **ce qui a été chanté**, pas la partition complète. Si la personne n'a chanté que
-deux phrases, la fiche ne contient que ces deux phrases.
-
-## Ce qui est mesuré
-
-Pour chaque enregistrement et chaque réglage de découpage (0 Notes tenues, 1 Équilibré, 2 Détaillé), avec la
-correction des notes réglée sur « Original » (les notes telles que détectées) :
-
-- **notes justes** (%) : notes attendues retrouvées à la bonne hauteur, dans l'ordre ;
-- **erreurs de hauteur**, dont celles **à un demi-ton** (erreur typique de justesse) ;
-- **erreurs d'octave** ;
-- **notes manquantes** et **notes en trop** ;
-- **erreurs de segmentation** : *fusions* (deux notes répétées lues comme une seule) et *coupures* (une note tenue coupée en deux) ;
-- **durées justes**, **tempo** (juste, double, moitié, faux) et **tonalité** (juste, relative, fausse).
-
-Le score global additionne les notes de tous les enregistrements. **Scores réels et fictifs ne sont jamais mélangés.**
-
-Limite : la comparaison porte sur l'ordre et la hauteur des notes. Le placement rythmique exact n'est jugé
-qu'à travers les durées et le tempo.
-
-## Ajouter un vrai enregistrement
-
-1. Enregistrer avec le Dictaphone de l'iPhone, à l'intérieur, sans musique, téléphone à 20-30 cm.
-2. Convertir : `sh tests/outils/convertir.sh ~/Downloads/memo.m4a reel-02-frere-jacques-lea`
-3. Créer `tests/melodies/reel-02-frere-jacques-lea.json` (copier une fiche existante) avec les notes réellement chantées.
-4. Lancer `node tests/run.mjs --reels`.
-
-## Confidentialité
-
-Le dépôt GitHub est **public** et le site est publié à partir de lui. Les vrais enregistrements restent donc dans
-`tests/audio/` sur l'ordinateur : `.gitignore` les exclut de GitHub, et `.vercelignore` exclut tout le dossier
-`tests/` du site mekuvo.com. Seules les fiches (des notes de musique, pas de voix) sont publiées. Si un jour les
-enregistrements doivent être partagés, passer le dépôt en privé ou utiliser un stockage privé.
-
-Conséquence : l'exécution automatique sur GitHub ne mesure que les exemples fictifs. Le score réel se mesure en local.
-
-## Les 20 enregistrements réels à constituer
-
-Proposition : 5 airs du domaine public × 4 voix différentes.
-
-| Air | Passage |
+| Champ | Contenu |
 | --- | --- |
-| Au clair de la lune | air complet (4 phrases) |
-| Frère Jacques | 8 premières mesures |
-| À la claire fontaine | premier couplet |
-| Ah ! vous dirai-je, maman | première phrase |
-| Une souris verte | premier couplet |
+| `reference` | La mélodie du catalogue et les phrases chantées (`"1-4"` ou `[1, 3]`). La fiche doit décrire **ce qui a été chanté** |
+| `notes` | À la place de `reference` : liste `[note, durée en temps]` (`C4`, `F#3`, `Do4`, `Sib3` ; `"-"` = silence) |
+| `voix` | `grave`, `medium` ou `aigue` |
+| `tempo_bpm` | Tempo réel s'il est connu (métronome), sinon `null` : le rapport calcule le tempo chanté |
+| `transposition_libre` | Vrai par défaut : le chanteur peut chanter dans une autre tonalité ou octave |
+| `reference_a_confirmer` | `true` tant que personne n'a vérifié, en réécoutant, que les notes chantées sont celles de la référence |
+| `verification` | Comment la référence a été vérifiée |
 
-Voix : le créateur (homme, grave), un enfant, une femme adulte, un adolescent ou une adolescente.
-Pour chaque voix, au moins un enregistrement chanté sur « da da da » et un fredonné bouche fermée, et un sur
-cinq avec un léger bruit de fond (pièce de vie), pour mesurer aussi les cas réels moins favorables.
+Les mélodies du catalogue (`tests/references/`) ont chacune un champ `verification` qui explique d'où viennent les
+notes, et une liste `couvre` (notes répétées, notes longues, petits intervalles…).
+
+## Méthode de comparaison
+
+1. **Transposition globale.** Le chanteur chante rarement dans la tonalité écrite. Le banc essaie tous les décalages
+   de -24 à +24 demi-tons et garde le meilleur. C'est **un seul décalage pour tout l'enregistrement** : il change le
+   registre, il ne peut pas cacher une erreur sur une note (une note fausse ou à la mauvaise octave reste comptée).
+   Le rapport donne le décalage suivant et son nombre de notes justes, pour voir si le choix est net. Exemple : un
+   air écrit autour de Do4 et chanté en La autour de La2 donne -15 (une octave plus une tierce mineure plus bas).
+2. **Hauteur ET moment.** Une note n'est comptée juste que si elle est à la bonne hauteur **et** au bon moment. Dans une
+   phrase, le chanteur est supposé garder un tempo régulier ; entre deux phrases, il peut respirer librement.
+   Tolérance : une double croche et demie autour de la place attendue. Sans cette règle, sur une mélodie de trois
+   notes, les mêmes notes dans le désordre obtenaient 61 % ; avec elle, environ 40 % (voir « score du hasard »).
+3. **Catégories d'erreurs** : fausse note *proche* (voix mesurée à moins d'un demi-ton de la note visée : rattrapable
+   par une meilleure correction de justesse) ou *loin* ; erreur d'octave ; note manquante ; note en trop ;
+   *fusion* (deux notes répétées lues comme une) ; *coupure* (une note tenue coupée en deux).
+4. **Rythme** : attaques à leur place, durées justes, tempo chanté déduit de la place des notes.
+5. **Score du hasard** : score des mêmes notes dans un ordre aléatoire. Un résultat proche de ce niveau ne vaut rien.
+
+Correction des notes utilisée : « Original » (notes telles que détectées, sans recalage sur la gamme).
+
+## Ajouter de vrais enregistrements
+
+Voir `tests/COLLECTE.md` : plan des 20 enregistrements, protocole, données personnelles.
 
 ## Exemples fictifs fournis
 
 `fictif-01-gamme`, `fictif-02-frere-jacques`, `fictif-03-notes-tenues` sont des **voix de synthèse** générées
-automatiquement à partir de leur fiche. Elles servent à vérifier que le banc fonctionne et à repérer une
-régression du moteur en intégration continue. **Leurs scores ne disent rien de la qualité sur de vraies voix.**
+automatiquement à partir de leur fiche. Leurs notes de référence sont exactes par construction (la voix est fabriquée
+à partir d'elles). Elles servent à vérifier que le banc fonctionne et à repérer une régression du moteur.
+**Leurs scores ne disent rien de la qualité sur de vraies voix.**

@@ -1,0 +1,88 @@
+{
+  "id": "exercice-gamme",
+  "titre": "Exercice : gamme majeure montante puis descendante",
+  "type": "exercice",
+  "statut": "créé pour le banc d'essai",
+  "mesure": "4/4",
+  "tonalite": {
+    "tonique": "Do",
+    "mode": "majeur"
+  },
+  "verification": "Exercice défini pour le banc d'essai : les notes de référence SONT la définition de l'exercice, elles sont donc exactes. Le chanteur écoute le guide audio avant de chanter (tests/outils/guide.mjs).",
+  "couvre": [
+    "petits intervalles (secondes, dont 2 demi-tons mi-fa et si-do)",
+    "notes régulières"
+  ],
+  "phrases": [
+    {
+      "paroles": "montée",
+      "notes": [
+        [
+          "C4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "F4",
+          1
+        ],
+        [
+          "G4",
+          1
+        ],
+        [
+          "A4",
+          1
+        ],
+        [
+          "B4",
+          1
+        ],
+        [
+          "C5",
+          2
+        ]
+      ]
+    },
+    {
+      "paroles": "descente",
+      "notes": [
+        [
+          "B4",
+          1
+        ],
+        [
+          "A4",
+          1
+        ],
+        [
+          "G4",
+          1
+        ],
+        [
+          "F4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "C4",
+          3
+        ]
+      ]
+    }
+  ]
+}
