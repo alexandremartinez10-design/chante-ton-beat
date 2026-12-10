@@ -1,0 +1,10 @@
+{
+  "note": "Scores des exemples FICTIFS servant de garde-fou contre les régressions (pas une mesure de qualité réelle).",
+  "moteur": "41cc20537549",
+  "tolerancePoints": 2,
+  "fictifs": {
+    "0": 87.5,
+    "1": 87.5,
+    "2": 87.5
+  }
+}

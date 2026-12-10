@@ -1,0 +1,198 @@
+{
+  "id": "reel-01-au-clair-de-la-lune",
+  "titre": "Au clair de la lune (air traditionnel), fredonné",
+  "fictif": false,
+  "audio": "audio/reel-01-au-clair-de-la-lune.wav",
+  "chanteur": {
+    "profil": "homme adulte, voix grave, créateur du projet",
+    "age": "adulte"
+  },
+  "conditions": "intérieur silencieux, iPhone, vidéo IMG_4331 du 17 novembre 2026 (piste son convertie en WAV)",
+  "tempo_bpm": null,
+  "mesure": "4/4",
+  "tonalite": {
+    "tonique": "La",
+    "mode": "majeur"
+  },
+  "transposition_libre": true,
+  "reference_a_confirmer": true,
+  "notes": [
+    [
+      "A3",
+      1
+    ],
+    [
+      "A3",
+      1
+    ],
+    [
+      "A3",
+      1
+    ],
+    [
+      "B3",
+      1
+    ],
+    [
+      "C#4",
+      2
+    ],
+    [
+      "B3",
+      2
+    ],
+    [
+      "A3",
+      1
+    ],
+    [
+      "C#4",
+      1
+    ],
+    [
+      "B3",
+      1
+    ],
+    [
+      "B3",
+      1
+    ],
+    [
+      "A3",
+      4
+    ],
+    [
+      "A3",
+      1
+    ],
+    [
+      "A3",
+      1
+    ],
+    [
+      "A3",
+      1
+    ],
+    [
+      "B3",
+      1
+    ],
+    [
+      "C#4",
+      2
+    ],
+    [
+      "B3",
+      2
+    ],
+    [
+      "A3",
+      1
+    ],
+    [
+      "C#4",
+      1
+    ],
+    [
+      "B3",
+      1
+    ],
+    [
+      "B3",
+      1
+    ],
+    [
+      "A3",
+      4
+    ],
+    [
+      "B3",
+      1
+    ],
+    [
+      "B3",
+      1
+    ],
+    [
+      "B3",
+      1
+    ],
+    [
+      "B3",
+      1
+    ],
+    [
+      "F#3",
+      2
+    ],
+    [
+      "F#3",
+      2
+    ],
+    [
+      "B3",
+      1
+    ],
+    [
+      "A3",
+      1
+    ],
+    [
+      "G#3",
+      1
+    ],
+    [
+      "F#3",
+      1
+    ],
+    [
+      "E3",
+      4
+    ],
+    [
+      "A3",
+      1
+    ],
+    [
+      "A3",
+      1
+    ],
+    [
+      "A3",
+      1
+    ],
+    [
+      "B3",
+      1
+    ],
+    [
+      "C#4",
+      2
+    ],
+    [
+      "B3",
+      2
+    ],
+    [
+      "A3",
+      1
+    ],
+    [
+      "C#4",
+      1
+    ],
+    [
+      "B3",
+      1
+    ],
+    [
+      "B3",
+      1
+    ],
+    [
+      "A3",
+      4
+    ]
+  ],
+  "remarques": "Référence supposée : l'air complet (4 phrases, 44 notes). À confirmer par le chanteur : nombre de phrases réellement chantées et tempo. L'enregistrement reste hors du dépôt (voir tests/README.md)."
+}

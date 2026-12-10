@@ -1,1 +1,6 @@
 .vercel
+# test bench: real voice recordings stay on the computer (the repository is public), generated files too
+tests/audio/*
+!tests/audio/LISEZ-MOI.md
+tests/.cache/
+tests/rapport/

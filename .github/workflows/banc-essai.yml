@@ -1,0 +1,27 @@
+# Runs the MEKUVO test bench on every push and pull request.
+# Real recordings are not in the repository (privacy), so the automatic run measures the FICTIONAL
+# examples only: it checks that the bench works and that a change to the engine does not make them worse.
+name: Banc d'essai musical
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  banc-essai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier le calcul des scores
+        run: node --test tests/lib/comparer.test.mjs
+      - name: Mesurer le moteur sur les exemples fictifs
+        run: node tests/run.mjs --fictifs --ci
+      - name: Garder le rapport
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-banc-essai
+          path: tests/rapport/
