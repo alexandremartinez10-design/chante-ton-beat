@@ -63,27 +63,51 @@ function droite(points) {
 // ---- timing ----
 // A pitch-only alignment can pair notes that share a pitch but are sung at another moment: on a melody made of
 // 3 pitches, the same notes in a random order already score high. So a pair only counts if the note starts at
-// the right moment. Model: inside a phrase the singer keeps a steady tempo (detected start = a x written start + b);
-// between two phrases they may breathe as long as they like (b changes from one phrase to the next).
-// a = sixteenths per beat, fitted robustly on all pairs; b = median offset of the phrase's pairs.
-const FENETRE = 1.5;   // sixteenths: max distance between a detected start and its expected place
+// the right moment. Model: inside a phrase the singer keeps a roughly steady tempo (detected start = a x written
+// start + b, in the engine's sixteenths); between two phrases they may breathe as long as they like.
+// Window: a detected note must be closer to its own expected moment than to the moments of the notes written
+// just before and after it (half the gap on each side, at least one sixteenth). This adapts to fast notes and to
+// whatever tempo grid the engine chose.
+// Fitting, in 3 passes: (1) pitch-only alignment, (2) a global tempo + one offset per phrase chosen to fit the most
+// pairs, realign, (3) tempo and offset refitted phrase by phrase on the pairs kept in (2), realign.
 const mediane = v => { const t = [...v].sort((p, q) => p - q); return t.length ? t[t.length >> 1] : null; };
+const fitLigne = pts => {
+  const n = pts.length, mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
+  let sxy = 0, sxx = 0; for (const [x, y] of pts) { sxy += (x - mx) * (y - my); sxx += (x - mx) ** 2; }
+  const a = sxx > 0 ? sxy / sxx : null; return a == null ? null : { a, b: my - a * mx };
+};
+function fenetres(reference) {
+  // half the written gap to the previous / next note of the same phrase, in beats
+  return reference.map((r, j) => {
+    const prev = reference[j - 1], next = reference[j + 1], ph = r.phrase || 0;
+    const g1 = prev && (prev.phrase || 0) === ph ? r.debut - prev.debut : null, g2 = next && (next.phrase || 0) === ph ? next.debut - r.debut : null;
+    const g = g1 == null ? g2 : g2 == null ? g1 : Math.min(g1, g2);
+    return g == null ? 1 : g / 2;
+  });
+}
+function permisDepuis(lignes, reference, demi) {
+  const f = (i, j, det) => {
+    const l = lignes[reference[j].phrase || 0];
+    if (!l) return false;
+    return Math.abs(det[i].start - (l.a * reference[j].debut + l.b)) <= Math.max(1, demi[j] * l.a);
+  };
+  return f;
+}
+function lignesGlobales(a, paires, notesDetectees, reference, nbPhrases) {
+  const l = [];
+  for (let p = 0; p < nbPhrases; p++) {
+    const b = mediane(paires.filter(([, j]) => (reference[j].phrase || 0) === p).map(([i, j]) => notesDetectees[i].start - a * reference[j].debut));
+    l[p] = b == null ? null : { a, b };
+  }
+  for (let p = 1; p < nbPhrases; p++) if (!l[p] && l[p - 1]) l[p] = l[p - 1];
+  for (let p = nbPhrases - 2; p >= 0; p--) if (!l[p] && l[p + 1]) l[p] = l[p + 1];
+  return l;
+}
 function modeleTemps(paires, notesDetectees, reference) {
   if (paires.length < 3) return null;
-  const phr = j => reference[j].phrase || 0;
-  const nbPhrases = Math.max(...reference.map(n => n.phrase || 0)) + 1;
-  const debutPhrase = new Array(nbPhrases).fill(Infinity);
-  for (const n of reference) debutPhrase[n.phrase || 0] = Math.min(debutPhrase[n.phrase || 0], n.debut);
-  const construire = a => {
-    const b = new Array(nbPhrases).fill(null);
-    for (let p = 0; p < nbPhrases; p++) b[p] = mediane(paires.filter(([, j]) => phr(j) === p).map(([i, j]) => notesDetectees[i].start - a * reference[j].debut));
-    for (let p = 1; p < nbPhrases; p++) if (b[p] == null) b[p] = b[p - 1];
-    for (let p = nbPhrases - 2; p >= 0; p--) if (b[p] == null) b[p] = b[p + 1];
-    return (i, j) => Math.abs(notesDetectees[i].start - (a * reference[j].debut + b[phr(j)])) <= FENETRE + 0.03 * a * (reference[j].debut - debutPhrase[phr(j)]);
-  };
-  // candidate tempos: every slope between consecutive pairs of the same phrase (breaths excluded), plus a global fit;
-  // keep the one that puts the most pairs at their moment
-  const candidats = [droite(paires.map(([i, j]) => [reference[j].debut, notesDetectees[i].start])).a];
+  const phr = j => reference[j].phrase || 0, nbPhrases = Math.max(...reference.map(n => n.phrase || 0)) + 1, demi = fenetres(reference);
+  const candidats = [];
+  const g = fitLigne(paires.map(([i, j]) => [reference[j].debut, notesDetectees[i].start])); if (g) candidats.push(g.a);
   for (let k = 1; k < paires.length; k++) {
     const [i0, j0] = paires[k - 1], [i1, j1] = paires[k], dx = reference[j1].debut - reference[j0].debut;
     if (phr(j0) === phr(j1) && dx > 0) candidats.push((notesDetectees[i1].start - notesDetectees[i0].start) / dx);
@@ -91,10 +115,22 @@ function modeleTemps(paires, notesDetectees, reference) {
   let meilleur = null;
   for (const a of candidats) {
     if (!(a > 0.5 && a < 32)) continue;
-    const permis = construire(a), n = paires.filter(([i, j]) => permis(i, j)).length;
-    if (!meilleur || n > meilleur.n) meilleur = { n, permis };
+    const lignes = lignesGlobales(a, paires, notesDetectees, reference, nbPhrases), permis = permisDepuis(lignes, reference, demi);
+    const n = paires.filter(([i, j]) => permis(i, j, notesDetectees)).length;
+    if (!meilleur || n > meilleur.n) meilleur = { n, a, lignes };
   }
-  return meilleur ? meilleur.permis : null;
+  return meilleur && { ...meilleur, demi, nbPhrases };
+}
+// pass 3: one line per phrase, fitted on the pairs that pass 2 kept (falls back to the global tempo)
+function affiner(modele, paires, notesDetectees, reference) {
+  const lignes = [];
+  for (let p = 0; p < modele.nbPhrases; p++) {
+    const pts = paires.filter(([, j]) => (reference[j].phrase || 0) === p).map(([i, j]) => [reference[j].debut, notesDetectees[i].start]);
+    const l = pts.length >= 3 ? fitLigne(pts) : null;
+    lignes[p] = l && l.a > 0.5 * modele.a && l.a < 2 * modele.a ? l
+      : pts.length ? { a: modele.a, b: mediane(pts.map(([x, y]) => y - modele.a * x)) } : modele.lignes[p];
+  }
+  return lignes;
 }
 
 export function comparer(notesDetectees, reference, options = {}) {
@@ -103,16 +139,18 @@ export function comparer(notesDetectees, reference, options = {}) {
   const avecTemps = options.temps !== false && notesDetectees.every(n => n.start != null) && reference.every(n => n.debut != null);
   const decalages = options.transpositionLibre ? Array.from({ length: 49 }, (_, k) => k - 24) : [0];
 
-  // pass 1 for one shift: pitch-only alignment, used to fit the time model of each phrase;
-  // pass 2: realign, allowing a pair only if the detected note starts where the time model expects it.
+  // for each shift: pitch-only alignment, then up to two timed realignments (see "timing" above)
   const essayer = s => {
     const ref = refBase.map(x => x + s);
     const p1 = aligner(det, ref);
     if (!avecTemps) return { s, ...p1, carteOk: false };
-    const paires = p1.pas.filter(([t, i, j]) => t === 'diag' && (det[i] - ref[j]) % 12 === 0).map(([, i, j]) => [i, j]);
-    const permis = modeleTemps(paires, notesDetectees, reference);
-    if (!permis) return { s, ...p1, carteOk: false };
-    return { s, ...aligner(det, ref, permis), carteOk: true };
+    const pairesDe = r => r.pas.filter(([t, i, j]) => t === 'diag' && (det[i] - ref[j]) % 12 === 0).map(([, i, j]) => [i, j]);
+    const modele = modeleTemps(pairesDe(p1), notesDetectees, reference);
+    if (!modele) return { s, ...p1, carteOk: false };
+    const p2 = aligner(det, ref, (i, j) => permisDepuis(modele.lignes, reference, modele.demi)(i, j, notesDetectees));
+    const lignes = affiner(modele, pairesDe(p2), notesDetectees, reference);
+    const p3 = aligner(det, ref, (i, j) => permisDepuis(lignes, reference, modele.demi)(i, j, notesDetectees));
+    return { s, ...(p3.cout <= p2.cout ? p3 : p2), carteOk: true };
   };
   const essais = decalages.map(essayer).sort((p, q) => p.cout - q.cout || Math.abs(p.s) - Math.abs(q.s));
   const meilleur = essais[0], second = essais[1];

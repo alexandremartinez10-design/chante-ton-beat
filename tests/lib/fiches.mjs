@@ -59,6 +59,8 @@ export function chargerFiches(dossierTests, catalogue) {
       if (fictif && !f.avertissement) throw new Error(`${ou} : une fiche fictive doit avoir un "avertissement"`);
       if (fictif && !f.audio.startsWith('.cache/')) throw new Error(`${ou} : l'audio d'une fiche fictive est généré dans .cache/`);
       if (!fictif && !f.audio.startsWith('audio/')) throw new Error(`${ou} : l'audio d'une fiche réelle se range dans audio/`);
+      const ch = f.chanteur || {};
+      if (!fictif && ['ado', 'enfant'].includes(ch.age) && ch.accord_parental !== true) throw new Error(`${ou} : mineur sans "accord_parental": true (voir tests/COLLECTE.md)`);
       const ref = notesDeReference(f, catalogue);
       fiches.push({ ...f, chemin: ou, reference: ref.notes, tonaliteRef: ref.tonalite, tonaliteRefTexte: ref.tonaliteTexte, cheminAudio: resolve(dossierTests, f.audio) });
     }

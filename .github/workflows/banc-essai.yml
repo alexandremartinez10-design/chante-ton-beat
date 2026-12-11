@@ -15,6 +15,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Aucun enregistrement vocal dans le dépôt
+        run: |
+          if git ls-files tests | grep -iE '\.(wav|m4a|mp3|aac|aif|aiff|caf|flac|ogg|opus|webm|mov|mp4|3gp)$'; then
+            echo "Fichier audio ou vidéo dans tests/ : les enregistrements restent sur l'ordinateur (voir tests/COLLECTE.md)."; exit 1
+          fi
       - name: Vérifier le calcul des scores
         run: node --test tests/lib/comparer.test.mjs
       - name: Mesurer le moteur sur les exemples fictifs

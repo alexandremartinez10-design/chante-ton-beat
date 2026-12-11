@@ -2,10 +2,10 @@
   "note": "Résumé de chaque version mesurée du moteur. Aucune donnée vocale : seulement des scores.",
   "versions": [
     {
-      "date": "2026-12-10",
-      "libelle": "v0 : moteur en ligne au 10 décembre 2026 (1 voix réelle, référence à confirmer)",
+      "date": "2026-12-11",
+      "libelle": "v0 : moteur en ligne au 10 décembre 2026 (1 voix réelle, référence à confirmer ; méthode de comparaison du 11 décembre)",
       "moteur": "41cc20537549",
-      "commit": "0a0e0ca",
+      "commit": "b939dc4",
       "reels": {
         "ids": [
           "reel-01-au-clair-de-la-lune"
@@ -13,34 +13,34 @@
         "empreinte": "1e347f4b4d",
         "parNiveau": {
           "0": {
-            "score": 56.8,
-            "precision": 71.4,
-            "juste": 25,
+            "score": 59.1,
+            "precision": 74.3,
+            "juste": 26,
             "notes": 44,
-            "hauteur": 8,
+            "hauteur": 7,
             "octave": 1,
-            "segmentation": 6,
-            "rythme": 76
+            "segmentation": 8,
+            "rythme": 82
           },
           "1": {
             "score": 61.4,
             "precision": 73,
             "juste": 27,
             "notes": 44,
-            "hauteur": 6,
+            "hauteur": 7,
             "octave": 1,
             "segmentation": 6,
-            "rythme": 91
+            "rythme": 94
           },
           "2": {
-            "score": 61.4,
-            "precision": 67.5,
-            "juste": 27,
+            "score": 59.1,
+            "precision": 65,
+            "juste": 26,
             "notes": 44,
             "hauteur": 8,
             "octave": 1,
             "segmentation": 7,
-            "rythme": 72
+            "rythme": 63
           }
         }
       },

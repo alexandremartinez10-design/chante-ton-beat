@@ -96,8 +96,12 @@ notes, et une liste `couvre` (notes répétées, notes longues, petits intervall
    air écrit autour de Do4 et chanté en La autour de La2 donne -15 (une octave plus une tierce mineure plus bas).
 2. **Hauteur ET moment.** Une note n'est comptée juste que si elle est à la bonne hauteur **et** au bon moment. Dans une
    phrase, le chanteur est supposé garder un tempo régulier ; entre deux phrases, il peut respirer librement.
-   Tolérance : une double croche et demie autour de la place attendue. Sans cette règle, sur une mélodie de trois
+   Tolérance : la note chantée doit être plus près de sa place attendue que de celle des notes écrites juste avant
+   et juste après (la moitié de l'écart de chaque côté, au moins une double croche du moteur) : plus serré sur des
+   croches, plus large sur des blanches. Le tempo et le calage de chaque phrase sont ajustés en trois passes
+   (hauteur seule, puis tempo commun, puis tempo propre à chaque phrase). Sans cette règle, sur une mélodie de trois
    notes, les mêmes notes dans le désordre obtenaient 61 % ; avec elle, environ 40 % (voir « score du hasard »).
+   Des notes tirées au hasard dans la gamme obtiennent environ 21 % en moyenne (30 % au plus dans 95 % des cas).
 3. **Catégories d'erreurs** : fausse note *proche* (voix mesurée à moins d'un demi-ton de la note visée : rattrapable
    par une meilleure correction de justesse) ou *loin* ; erreur d'octave ; note manquante ; note en trop ;
    *fusion* (deux notes répétées lues comme une) ; *coupure* (une note tenue coupée en deux).
