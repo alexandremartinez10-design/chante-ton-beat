@@ -1,0 +1,27 @@
+{
+  "id": "reel-01-au-clair-de-la-lune",
+  "titre": "Au clair de la lune, air complet (4 phrases), fredonné",
+  "fictif": false,
+  "audio": "audio/reel-01-au-clair-de-la-lune.wav",
+  "reference": {
+    "melodie": "au-clair-de-la-lune",
+    "phrases": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "voix": "grave",
+  "chanteur": {
+    "profil": "Adulte A (homme)",
+    "age": "adulte"
+  },
+  "syllabe": "fredonné",
+  "conditions": "intérieur silencieux, iPhone, vidéo IMG_4331 du 17 novembre 2026 (piste son convertie en WAV)",
+  "tempo_bpm": null,
+  "tempo_estime": "160 à 180 à la noire, avec une respiration entre les phrases (mesuré à l'oreille sur l'enregistrement, pas au métronome)",
+  "reference_a_confirmer": true,
+  "verification": "4 phrases visibles dans l'enregistrement (4 groupes de notes séparés par des pauses vers 7,5 s, 13,5 s et 19,5 s). Chanté en La majeur autour de La2 (110 Hz). Dans la 3e phrase, la hauteur mesurée de la voix descend d'environ un demi-ton : une partie des « erreurs » de cette phrase vient de la voix, pas du moteur. À confirmer par le chanteur : mélodie voulue = air standard, 4 phrases.",
+  "remarques": "Enregistrement gardé hors du dépôt public (tests/audio/)."
+}

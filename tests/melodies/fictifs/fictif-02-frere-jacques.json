@@ -1,0 +1,90 @@
+{
+  "id": "fictif-02-frere-jacques",
+  "titre": "Frère Jacques (air traditionnel, 4 premières mesures)",
+  "fictif": true,
+  "avertissement": "DONNÉES FICTIVES : voix de synthèse générée par tests/outils/voix-synthese.mjs. Sert à vérifier que le banc fonctionne ; ce score ne mesure PAS une vraie voix.",
+  "audio": ".cache/fictif-02-frere-jacques.wav",
+  "chanteur": {
+    "profil": "voix de synthèse qui dérive vers le bas",
+    "age": null
+  },
+  "conditions": "synthèse, voix qui baisse de 40 cents au fil du chant, vibrato marqué",
+  "tempo_bpm": 100,
+  "mesure": "4/4",
+  "tonalite": {
+    "tonique": "Fa",
+    "mode": "majeur"
+  },
+  "transposition_libre": true,
+  "reference_a_confirmer": false,
+  "notes": [
+    [
+      "F4",
+      1
+    ],
+    [
+      "G4",
+      1
+    ],
+    [
+      "A4",
+      1
+    ],
+    [
+      "F4",
+      1
+    ],
+    [
+      "F4",
+      1
+    ],
+    [
+      "G4",
+      1
+    ],
+    [
+      "A4",
+      1
+    ],
+    [
+      "F4",
+      1
+    ],
+    [
+      "A4",
+      1
+    ],
+    [
+      "Bb4",
+      1
+    ],
+    [
+      "C5",
+      2
+    ],
+    [
+      "A4",
+      1
+    ],
+    [
+      "Bb4",
+      1
+    ],
+    [
+      "C5",
+      2
+    ]
+  ],
+  "synthese": {
+    "vibrato_cents": 45,
+    "derive_cents": -90,
+    "justesse_cents": 35,
+    "glisse_cents": 90,
+    "decalage_ms": 20,
+    "bruit_db": -48,
+    "consonne": true,
+    "graine": 22,
+    "articulation": 0.95
+  },
+  "remarques": "Teste la dérive de justesse et les notes répétées à l'identique d'une phrase à l'autre."
+}

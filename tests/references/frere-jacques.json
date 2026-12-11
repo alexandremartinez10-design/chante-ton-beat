@@ -1,0 +1,168 @@
+{
+  "id": "frere-jacques",
+  "titre": "Frère Jacques",
+  "type": "chanson",
+  "statut": "domaine public (air traditionnel)",
+  "mesure": "4/4",
+  "tonalite": {
+    "tonique": "Do",
+    "mode": "majeur"
+  },
+  "verification": "Air traditionnel du domaine public. Notes et rythme de la version la plus courante (recueils de comptines, écrite en do majeur). Transcription faite par Claude et contrôlée note par note ; à confronter une fois à une partition publiée avant de figer les résultats.",
+  "couvre": [
+    "croches rapides (sonnez les matines)",
+    "notes longues (2 temps)",
+    "saut de quinte descendant (ding dang dong)",
+    "notes répétées entre phrases"
+  ],
+  "phrases": [
+    {
+      "paroles": "Frère Jacques, frère Jacques",
+      "notes": [
+        [
+          "C4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ]
+      ]
+    },
+    {
+      "paroles": "Dormez-vous ? dormez-vous ?",
+      "notes": [
+        [
+          "E4",
+          1
+        ],
+        [
+          "F4",
+          1
+        ],
+        [
+          "G4",
+          2
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "F4",
+          1
+        ],
+        [
+          "G4",
+          2
+        ]
+      ]
+    },
+    {
+      "paroles": "Sonnez les matines, sonnez les matines",
+      "notes": [
+        [
+          "G4",
+          0.5
+        ],
+        [
+          "A4",
+          0.5
+        ],
+        [
+          "G4",
+          0.5
+        ],
+        [
+          "F4",
+          0.5
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "G4",
+          0.5
+        ],
+        [
+          "A4",
+          0.5
+        ],
+        [
+          "G4",
+          0.5
+        ],
+        [
+          "F4",
+          0.5
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ]
+      ]
+    },
+    {
+      "paroles": "Ding, dang, dong ! Ding, dang, dong !",
+      "notes": [
+        [
+          "C4",
+          1
+        ],
+        [
+          "G3",
+          1
+        ],
+        [
+          "C4",
+          2
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "G3",
+          1
+        ],
+        [
+          "C4",
+          2
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "id": "ah-vous-dirai-je-maman",
+  "titre": "Ah ! vous dirai-je, maman (air de « Twinkle Twinkle Little Star »)",
+  "type": "chanson",
+  "statut": "domaine public (air traditionnel du XVIIIe siècle)",
+  "mesure": "4/4",
+  "tonalite": {
+    "tonique": "Do",
+    "mode": "majeur"
+  },
+  "verification": "Air traditionnel du domaine public. Notes et rythme de la version la plus courante (recueils de comptines, écrite en do majeur). Transcription faite par Claude et contrôlée note par note ; à confronter une fois à une partition publiée avant de figer les résultats.",
+  "couvre": [
+    "notes répétées par paires",
+    "saut de quinte montant (do-sol)",
+    "marches descendantes",
+    "notes longues (2 temps)"
+  ],
+  "phrases": [
+    {
+      "paroles": "phrase 1",
+      "notes": [
+        [
+          "C4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "G4",
+          1
+        ],
+        [
+          "G4",
+          1
+        ],
+        [
+          "A4",
+          1
+        ],
+        [
+          "A4",
+          1
+        ],
+        [
+          "G4",
+          2
+        ]
+      ]
+    },
+    {
+      "paroles": "phrase 2",
+      "notes": [
+        [
+          "F4",
+          1
+        ],
+        [
+          "F4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "C4",
+          2
+        ]
+      ]
+    },
+    {
+      "paroles": "phrase 3",
+      "notes": [
+        [
+          "G4",
+          1
+        ],
+        [
+          "G4",
+          1
+        ],
+        [
+          "F4",
+          1
+        ],
+        [
+          "F4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "D4",
+          2
+        ]
+      ]
+    },
+    {
+      "paroles": "phrase 4",
+      "notes": [
+        [
+          "G4",
+          1
+        ],
+        [
+          "G4",
+          1
+        ],
+        [
+          "F4",
+          1
+        ],
+        [
+          "F4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "D4",
+          2
+        ]
+      ]
+    },
+    {
+      "paroles": "phrase 5",
+      "notes": [
+        [
+          "C4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "G4",
+          1
+        ],
+        [
+          "G4",
+          1
+        ],
+        [
+          "A4",
+          1
+        ],
+        [
+          "A4",
+          1
+        ],
+        [
+          "G4",
+          2
+        ]
+      ]
+    },
+    {
+      "paroles": "phrase 6",
+      "notes": [
+        [
+          "F4",
+          1
+        ],
+        [
+          "F4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "C4",
+          2
+        ]
+      ]
+    }
+  ]
+}
