@@ -1,0 +1,93 @@
+{
+  "id": "fictif-01-gamme",
+  "titre": "Gamme de Do majeur, montée et descente",
+  "fictif": true,
+  "avertissement": "DONNÉES FICTIVES : voix de synthèse générée par tests/outils/voix-synthese.mjs. Sert à vérifier que le banc fonctionne ; ce score ne mesure PAS une vraie voix.",
+  "audio": ".cache/fictif-01-gamme.wav",
+  "chanteur": {
+    "profil": "voix de synthèse, propre",
+    "age": null
+  },
+  "conditions": "synthèse, bruit très faible",
+  "tempo_bpm": 90,
+  "mesure": "4/4",
+  "tonalite": {
+    "tonique": "Do",
+    "mode": "majeur"
+  },
+  "transposition_libre": true,
+  "reference_a_confirmer": false,
+  "notes": [
+    [
+      "C4",
+      1
+    ],
+    [
+      "D4",
+      1
+    ],
+    [
+      "E4",
+      1
+    ],
+    [
+      "F4",
+      1
+    ],
+    [
+      "G4",
+      1
+    ],
+    [
+      "A4",
+      1
+    ],
+    [
+      "B4",
+      1
+    ],
+    [
+      "C5",
+      1
+    ],
+    [
+      "B4",
+      1
+    ],
+    [
+      "A4",
+      1
+    ],
+    [
+      "G4",
+      1
+    ],
+    [
+      "F4",
+      1
+    ],
+    [
+      "E4",
+      1
+    ],
+    [
+      "D4",
+      1
+    ],
+    [
+      "C4",
+      2
+    ]
+  ],
+  "synthese": {
+    "vibrato_cents": 20,
+    "derive_cents": 0,
+    "justesse_cents": 8,
+    "glisse_cents": 50,
+    "decalage_ms": 10,
+    "bruit_db": -55,
+    "consonne": true,
+    "graine": 11
+  },
+  "remarques": "Cas facile : sert de point de contrôle. Un score bas ici signale un bug du banc ou du moteur."
+}

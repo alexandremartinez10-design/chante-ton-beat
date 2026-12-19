@@ -1,0 +1,216 @@
+{
+  "id": "au-clair-de-la-lune",
+  "titre": "Au clair de la lune",
+  "type": "chanson",
+  "statut": "domaine public (air traditionnel)",
+  "mesure": "4/4",
+  "tonalite": {
+    "tonique": "Do",
+    "mode": "majeur"
+  },
+  "verification": "Air traditionnel du domaine public. Notes et rythme de la version la plus courante (recueils de comptines, écrite en do majeur). Transcription faite par Claude et contrôlée note par note ; à confronter une fois à une partition publiée avant de figer les résultats.",
+  "couvre": [
+    "notes répétées (3 do, 2 ré)",
+    "notes longues (2 et 4 temps)",
+    "petits intervalles (secondes, tierces)",
+    "quarte (ré-sol en 3e phrase)"
+  ],
+  "phrases": [
+    {
+      "paroles": "Au clair de la lune, mon ami Pierrot",
+      "notes": [
+        [
+          "C4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "E4",
+          2
+        ],
+        [
+          "D4",
+          2
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "C4",
+          4
+        ]
+      ]
+    },
+    {
+      "paroles": "Prête-moi ta plume pour écrire un mot",
+      "notes": [
+        [
+          "C4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "E4",
+          2
+        ],
+        [
+          "D4",
+          2
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "C4",
+          4
+        ]
+      ]
+    },
+    {
+      "paroles": "Ma chandelle est morte, je n'ai plus de feu",
+      "notes": [
+        [
+          "D4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "A3",
+          2
+        ],
+        [
+          "A3",
+          2
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "B3",
+          1
+        ],
+        [
+          "A3",
+          1
+        ],
+        [
+          "G3",
+          4
+        ]
+      ]
+    },
+    {
+      "paroles": "Ouvre-moi ta porte pour l'amour de Dieu",
+      "notes": [
+        [
+          "C4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "E4",
+          2
+        ],
+        [
+          "D4",
+          2
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "C4",
+          4
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "fictif-03-notes-tenues",
+  "titre": "Motif inventé : notes tenues, notes répétées, saut d'octave, voix grave",
+  "fictif": true,
+  "avertissement": "DONNÉES FICTIVES : voix de synthèse générée par tests/outils/voix-synthese.mjs. Sert à vérifier que le banc fonctionne ; ce score ne mesure PAS une vraie voix.",
+  "audio": ".cache/fictif-03-notes-tenues.wav",
+  "chanteur": {
+    "profil": "voix de synthèse grave, fredonnement sans consonne",
+    "age": null
+  },
+  "conditions": "synthèse, attaques très glissées, bruit de fond marqué",
+  "tempo_bpm": 80,
+  "mesure": "4/4",
+  "tonalite": {
+    "tonique": "La",
+    "mode": "mineur"
+  },
+  "transposition_libre": true,
+  "reference_a_confirmer": false,
+  "notes": [
+    [
+      "A2",
+      3
+    ],
+    [
+      "A2",
+      1
+    ],
+    [
+      "C3",
+      2
+    ],
+    [
+      "E3",
+      2
+    ],
+    [
+      "A3",
+      4
+    ],
+    [
+      "G3",
+      1
+    ],
+    [
+      "G3",
+      1
+    ],
+    [
+      "E3",
+      2
+    ],
+    [
+      "D3",
+      3
+    ],
+    [
+      "C3",
+      1
+    ],
+    [
+      "A2",
+      4
+    ]
+  ],
+  "synthese": {
+    "vibrato_cents": 40,
+    "derive_cents": 15,
+    "justesse_cents": 40,
+    "glisse_cents": 160,
+    "decalage_ms": 25,
+    "bruit_db": -34,
+    "consonne": false,
+    "graine": 33,
+    "articulation": 0.97
+  },
+  "remarques": "Cas difficile : notes longues à ne pas couper, notes répétées à ne pas fusionner, voix proche du plancher de détection."
+}

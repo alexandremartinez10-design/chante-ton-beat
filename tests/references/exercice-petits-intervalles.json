@@ -1,0 +1,120 @@
+{
+  "id": "exercice-petits-intervalles",
+  "titre": "Exercice : petits intervalles et demi-tons",
+  "type": "exercice",
+  "statut": "créé pour le banc d'essai",
+  "mesure": "4/4",
+  "tonalite": {
+    "tonique": "Do",
+    "mode": "majeur"
+  },
+  "verification": "Exercice défini pour le banc d'essai : les notes de référence SONT la définition de l'exercice, elles sont donc exactes. Le chanteur écoute le guide audio avant de chanter (tests/outils/guide.mjs).",
+  "couvre": [
+    "secondes majeures et mineures en aller-retour",
+    "demi-tons mi-fa et si-do répétés"
+  ],
+  "phrases": [
+    {
+      "paroles": "secondes",
+      "notes": [
+        [
+          "C4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "F4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "F4",
+          1
+        ],
+        [
+          "G4",
+          1
+        ],
+        [
+          "F4",
+          1
+        ],
+        [
+          "E4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "C4",
+          2
+        ]
+      ]
+    },
+    {
+      "paroles": "demi-tons",
+      "notes": [
+        [
+          "B3",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "B3",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "D4",
+          1
+        ],
+        [
+          "C4",
+          1
+        ],
+        [
+          "B3",
+          1
+        ],
+        [
+          "C4",
+          3
+        ]
+      ]
+    }
+  ]
+}
