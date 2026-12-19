@@ -131,3 +131,14 @@ Comparaison en secondes (`lib/notes-secondes.mjs`), critères usuels de la reche
 à moins de 50 cents, appariement une note pour une note ; mêmes catégories d'erreurs que le banc (octave, fausse
 note, fusion, manquante, coupure, en trop). Le détecteur YIN est aussi mesuré image par image contre la courbe F0
 annotée. Rapport : `tests/rapport/vocadito.md` et `vocadito.json`.
+
+## Recherche des réglages de découpage (expérience, moteur inchangé)
+
+`node tests/recherche-segmentation.mjs` cherche sur Vocadito les réglages de `segment()` les plus prometteurs.
+index.html n'est que lu : les réglages varient dans une copie en mémoire (`lib/moteur-variable.mjs`), vérifiée
+identique au moteur quand rien ne change. Le détecteur YIN n'est jamais modifié.
+
+- Séparation fixée à l'avance, par chanteur : environ 60 % des extraits pour régler, 40 % (d'autres chanteurs) pour
+  valider une seule fois à la fin.
+- Graine fixe et empreintes du moteur et du script dans le rapport : deux lancements donnent le même résultat.
+- Rapport : `tests/rapport/recherche-segmentation.md`. Le réglage choisi n'est appliqué nulle part.
