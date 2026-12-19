@@ -57,7 +57,7 @@ h1,h2,h3{margin:0}
     conic-gradient(from 210deg,var(--mk-coral),var(--mk-yellow),var(--mk-turquoise),var(--mk-violet),var(--mk-coral));
   box-shadow:inset 0 -3px 6px rgba(32,35,58,.18)}
 .tag{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.18em;color:var(--muted)}
-.homehead{display:flex;align-items:center;justify-content:space-between;padding-top:6px}
+.homehead{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-top:6px}
 
 /* ---------- 3D-looking shapes ---------- */
 .sphere{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 6%,rgba(255,255,255,0) 30%),radial-gradient(circle at 50% 50%,var(--c1) 0 45%,var(--c2) 100%);
@@ -170,8 +170,8 @@ h1,h2,h3{margin:0}
 /* one melody, three worlds + all styles as cards */
 .worlds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .world,.stylecard{position:relative;overflow:hidden;border-radius:22px;text-align:left;color:var(--mk-ink);transition:transform var(--t-fast) var(--ease),box-shadow var(--t-mid)}
-.world{min-height:128px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow-soft)}
-.world b,.stylecard b{position:relative;font-family:var(--display);font-weight:900;font-size:19px;letter-spacing:.02em;line-height:1.05}
+.world{min-height:128px;padding:12px 10px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow-soft)}
+.world b,.stylecard b{position:relative;font-family:var(--display);font-weight:900;font-size:clamp(12px,3.3vw,18px);letter-spacing:-.01em;white-space:nowrap;letter-spacing:.02em;line-height:1.05}
 .world small{position:relative;font-size:12px;font-weight:600}
 .world i,.stylecard i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9) 0 6%,transparent 30%),radial-gradient(circle,var(--c1),var(--c2));box-shadow:inset -6px -8px 14px rgba(32,35,58,.15)}
 .world i{width:70px;height:70px;right:-14px;top:-12px}
@@ -251,7 +251,7 @@ select{font:inherit;font-weight:600;color:var(--text);width:100%;min-height:48px
 .steprow{display:flex;flex-direction:column;gap:4px}
 .steprow > span{font-size:14px;font-weight:600;color:var(--muted)}
 .cells{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
-.cell{height:32px;padding:0;border-radius:7px;background:var(--surface2)}
+.cell{height:44px;padding:0;border-radius:7px;background:var(--surface2)}
 .cell:nth-child(4n+1){background:#F3E4CC}
 .cell[aria-pressed="true"]{background:var(--mk-coral)}
 .cell.now{box-shadow:inset 0 0 0 2px var(--mk-ink)}
@@ -386,9 +386,9 @@ select{font:inherit;font-weight:600;color:var(--text);width:100%;min-height:48px
 
     <div class="blockhead"><p class="label">Un air, trois mondes</p><small>Touche pour écouter</small></div>
     <div class="worlds" id="worlds">
-      <button class="world w-pop" data-s="lofi"><i></i><i></i><b>LO-FI</b><small>doux et chaud</small></button>
-      <button class="world w-electro" data-s="house"><i></i><i></i><b>HOUSE</b><small>électro</small></button>
-      <button class="world w-cine" data-s="epique"><i></i><i></i><b>ÉPIQUE</b><small>musique de film</small></button>
+      <button class="world w-pop" data-s="reggaeton" aria-label="Pop : style Reggaeton"><i></i><i></i><b>POP</b><small>style Reggaeton</small></button>
+      <button class="world w-electro" data-s="house" aria-label="Electro : style House"><i></i><i></i><b>ELECTRO</b><small>style House</small></button>
+      <button class="world w-cine" data-s="epique" aria-label="Cinematic : style Épique"><i></i><i></i><b>CINEMATIC</b><small>style Épique</small></button>
     </div>
     <p class="label">Tous les styles</p>
     <div class="styles" id="stylecards" role="group" aria-label="Style"></div>
@@ -1941,9 +1941,14 @@ const DSP = (function(){
     const px=40, py=400, pw=W-80, ph=540;
     vg.save(); vg.shadowColor='rgba(32,35,58,.22)'; vg.shadowBlur=40; vg.shadowOffsetY=18; rr(px,py,pw,ph,40); vg.fillStyle='rgba(255,255,255,.94)'; vg.fill(); vg.restore();
     vidMelody(px,py,pw,ph,cur);
+    { const on=cur>=0?S.notes.find(n=>cur>=n.start&&cur<n.start+n.len):null, amp=6+(on?14:0)+punch*10, col=on?NOTE_COL[((Math.round(on.midi)%12)+12)%12]:'#9B7AFB';
+      const wg=vg.createLinearGradient(40,0,W-40,0); wg.addColorStop(0,'#49D9C1'); wg.addColorStop(.5,col); wg.addColorStop(1,'#F58CB5');
+      vg.lineCap='round'; vg.lineWidth=10; vg.strokeStyle=wg; vg.beginPath();
+      for(let x=40;x<=W-40;x+=8){ const y=986+Math.sin(x*.025+t*.9)*amp*Math.sin(Math.PI*(x-40)/(W-80)); x===40?vg.moveTo(x,y):vg.lineTo(x,y); }
+      vg.stroke(); }
     vg.textAlign='center'; vg.textBaseline='alphabetic';
     vg.fillStyle='#20233A'; vg.font='800 36px '+VD; vg.fillText('Ta voix. Ta musique. Ton univers.',W/2,1046);
-    vg.font='900 60px '+VD; vg.fillText(location.host||'mekuvo.com',W/2,1132);
+    vg.font='900 60px '+VD; vg.fillText(/mekuvo/i.test(location.host)?location.host.replace(/^www\./,''):'mekuvo.com',W/2,1132);
     rr(80,1188,W-160,10,5); vg.fillStyle='rgba(32,35,58,.12)'; vg.fill();
     if(p>0){ rr(80,1188,Math.max(10,(W-160)*Math.min(1,p)),10,5); const pg=vg.createLinearGradient(80,0,W-80,0); pg.addColorStop(0,'#49D9C1'); pg.addColorStop(.5,'#FFD65A'); pg.addColorStop(1,'#FF715B'); vg.fillStyle=pg; vg.fill(); }
   }
