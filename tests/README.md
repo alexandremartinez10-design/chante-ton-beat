@@ -120,3 +120,14 @@ Voir `tests/COLLECTE.md` : plan des 20 enregistrements, protocole, données pers
 automatiquement à partir de leur fiche. Leurs notes de référence sont exactes par construction (la voix est fabriquée
 à partir d'elles). Elles servent à vérifier que le banc fonctionne et à repérer une régression du moteur.
 **Leurs scores ne disent rien de la qualité sur de vraies voix.**
+
+## Mesure sur Vocadito (base publique, CC BY 4.0)
+
+`node tests/vocadito.mjs` mesure le moteur actuel sur les 40 extraits chantés de Vocadito, dans les trois modes de
+découpage, contre les deux annotations humaines, et calcule l'accord entre les deux annotateurs (plafond réaliste).
+Les données restent dans `tests/externes/` sur l'ordinateur : voir `tests/externes/LISEZ-MOI.md`.
+
+Comparaison en secondes (`lib/notes-secondes.mjs`), critères usuels de la recherche : début à moins de 50 ms, hauteur
+à moins de 50 cents, appariement une note pour une note ; mêmes catégories d'erreurs que le banc (octave, fausse
+note, fusion, manquante, coupure, en trop). Le détecteur YIN est aussi mesuré image par image contre la courbe F0
+annotée. Rapport : `tests/rapport/vocadito.md` et `vocadito.json`.

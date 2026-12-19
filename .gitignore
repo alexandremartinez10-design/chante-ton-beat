@@ -5,3 +5,6 @@ tests/audio/*
 tests/.cache/
 tests/rapport/
 tests/guides/
+# external datasets (Vocadito...) stay on the computer too
+tests/externes/*
+!tests/externes/LISEZ-MOI.md

@@ -21,7 +21,7 @@ jobs:
             echo "Fichier audio ou vidéo dans tests/ : les enregistrements restent sur l'ordinateur (voir tests/COLLECTE.md)."; exit 1
           fi
       - name: Vérifier le calcul des scores
-        run: node --test tests/lib/comparer.test.mjs
+        run: node --test tests/lib/comparer.test.mjs tests/lib/notes-secondes.test.mjs
       - name: Mesurer le moteur sur les exemples fictifs
         run: node tests/run.mjs --fictifs --ci
       - name: Garder le rapport
